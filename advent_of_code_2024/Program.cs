@@ -1,27 +1,34 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
-string filepath = "C:\\Users\\Maltb\\RiderProjects\\advent_of_code_2024\\advent_of_code_2024\\text.txt";
-
-// read lines from file
-string[] lines = File.ReadAllLines(filepath);
-
-// parse w/ LINQ into two arrays
-string[] leftArray = lines
-    .Select(line => line.Split(' ')[0])
-    .ToArray();
-    
-string[] rightArray = lines
-    .Select(line => line.Split(' ')[1])
-    .ToArray();
-    
-// write to console to test    
-Console.WriteLine("leftArray:");
-foreach (string item in leftArray)
+internal class Program
 {
-    Console.WriteLine(item);
-}
-Console.WriteLine("\nrightArray:");
-foreach (string item in rightArray)
-{
-    Console.WriteLine(item);
+    public static void Main(string[] args)
+    {
+        string[] lines = File.ReadAllLines("input.txt");
+        List<int> leftColumn = new List<int>();
+        List<int> rightColumn = new List<int>();
+
+        foreach (string line in lines)
+        {
+            string[] parts = line.Split(' ');
+            leftColumn.Add(int.Parse(parts[0]));
+            rightColumn.Add(int.Parse(parts[1]));
+        }
+        
+        // solve
+        SortData(new List<int>(leftColumn), new List<int>(rightColumn));
+    }
+    public static void SortData(List<int> leftColumn, List<int> rightColumn)
+    {
+        // time to sort
+        leftColumn.Sort();
+        rightColumn.Sort();
+
+        long totalDifference = 0;
+        for (int i = 0; i < leftColumn.Count; i++)
+        {
+            totalDifference += Math.Abs(leftColumn[i] - rightColumn[i]);
+        }
+        Console.WriteLine("Total difference: " + totalDifference);
+    }
 }
